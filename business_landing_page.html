@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaTech — Digital Solutions Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --primary:#5b21b6;
+    --primary-light:#7c3aed;
+    --accent:#f59e0b;
+    --dark:#0f0a1e;
+    --dark2:#1a1033;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden;}
+
+  /* NAV */
+  .navbar{padding:1rem 0;background:rgba(15,10,30,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05);}
+  .navbar-brand{font-weight:800;font-size:1.4rem;color:var(--text)!important;}
+  .navbar-brand span{color:var(--accent);}
+  .nav-link{color:var(--muted)!important;font-weight:500;transition:color .2s;}
+  .nav-link:hover{color:var(--text)!important;}
+  .btn-hire{background:var(--primary-light);color:#fff!important;border-radius:8px;padding:.45rem 1.2rem!important;font-weight:600;}
+  .btn-hire:hover{background:var(--primary)!important;}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:6rem 0 3rem;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 70% 50%,rgba(91,33,182,.15) 0%,transparent 70%);}
+  .hero-eyebrow{display:inline-block;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:var(--accent);border-radius:20px;padding:.3rem 1rem;font-size:.78rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:.05em;}
+  .hero h1{font-size:clamp(2.5rem,5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;}
+  .hero h1 .highlight{background:linear-gradient(90deg,var(--primary-light),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:520px;margin-bottom:2.5rem;}
+  .btn-main{background:var(--primary-light);color:#fff;border:none;padding:.85rem 2rem;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+  .btn-main:hover{background:var(--primary);color:#fff;transform:translateY(-2px);}
+  .btn-outline{border:1px solid rgba(255,255,255,.15);color:var(--text);padding:.85rem 2rem;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;background:transparent;}
+  .btn-outline:hover{border-color:var(--primary-light);color:var(--primary-light);}
+  
+  /* HERO CARD */
+  .hero-card{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;position:relative;}
+  .service-item{display:flex;align-items:center;gap:1rem;padding:.9rem;border-radius:12px;background:rgba(255,255,255,.03);margin-bottom:.6rem;border:1px solid rgba(255,255,255,.04);transition:all .2s;}
+  .service-item:hover{background:rgba(91,33,182,.1);border-color:rgba(91,33,182,.2);}
+  .svc-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+  .svc-title{font-weight:600;font-size:.9rem;}
+  .svc-sub{font-size:.75rem;color:var(--muted);}
+  .client-badge{display:flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+  .avatars{display:flex;}
+  .av{width:30px;height:30px;border-radius:50%;border:2px solid var(--dark2);margin-right:-8px;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .client-text{font-size:.8rem;color:var(--muted);}
+  .client-text strong{color:var(--text);}
+
+  /* STATS */
+  .stats-section{padding:4rem 0;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);}
+  .stat-item{text-align:center;}
+  .stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.5rem;font-weight:800;color:var(--text);}
+  .stat-num span{color:var(--accent);}
+  .stat-label{color:var(--muted);font-size:.85rem;margin-top:.3rem;}
+
+  /* SERVICES */
+  .section{padding:5rem 0;}
+  .section-badge{display:inline-block;background:rgba(91,33,182,.15);color:#a78bfa;border:1px solid rgba(91,33,182,.25);border-radius:20px;padding:.25rem .9rem;font-size:.75rem;font-weight:600;margin-bottom:.8rem;}
+  .section-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:.8rem;}
+  .section-title span{color:var(--primary-light);}
+  .section-sub{color:var(--muted);max-width:500px;margin:0 auto;}
+  .svc-card{background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.8rem;height:100%;transition:all .25s;}
+  .svc-card:hover{border-color:rgba(91,33,182,.3);transform:translateY(-4px);}
+  .svc-card-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem;}
+  .svc-card h5{font-weight:700;margin-bottom:.6rem;}
+  .svc-card p{color:var(--muted);font-size:.88rem;line-height:1.65;}
+  .feature-list{list-style:none;margin-top:1rem;}
+  .feature-list li{font-size:.82rem;color:var(--muted);padding:.2rem 0;display:flex;align-items:center;gap:.4rem;}
+  .feature-list li::before{content:"✓";color:var(--accent);font-weight:700;}
+
+  /* PROCESS */
+  .process-step{display:flex;gap:1.5rem;align-items:flex-start;margin-bottom:2.5rem;}
+  .step-num{width:48px;height:48px;border-radius:12px;background:rgba(91,33,182,.15);border:1px solid rgba(91,33,182,.3);display:flex;align-items:center;justify-content:center;font-weight:800;color:#a78bfa;font-size:1rem;flex-shrink:0;}
+  .step-content h5{font-weight:700;margin-bottom:.4rem;}
+  .step-content p{color:var(--muted);font-size:.88rem;line-height:1.6;}
+
+  /* CTA */
+  .cta-section{padding:5rem 0;}
+  .cta-wrap{background:linear-gradient(135deg,var(--primary),#4f46e5);border-radius:24px;padding:4rem 3rem;text-align:center;position:relative;overflow:hidden;}
+  .cta-wrap h2{font-size:2rem;font-weight:800;margin-bottom:1rem;}
+  .cta-wrap p{color:rgba(255,255,255,.75);margin-bottom:2rem;}
+  .btn-cta{background:#fff;color:var(--primary);padding:.85rem 2.5rem;border-radius:10px;font-weight:700;text-decoration:none;display:inline-block;transition:all .2s;}
+  .btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+
+  /* FOOTER */
+  footer{padding:2rem 0;border-top:1px solid rgba(255,255,255,.06);text-align:center;color:var(--muted);font-size:.83rem;}
+
+  @media(max-width:768px){.hero{padding-top:5rem;}.hero-card{margin-top:2rem;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Nexa<span>Tech</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link btn-hire ms-2" href="https://fiverr.com/saminexcode">Hire on Fiverr</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-eyebrow">⚡ Available for new projects</div>
+        <h1>We Build Digital <span class="highlight">Solutions</span> That Drive Growth</h1>
+        <p class="hero-sub">Modern websites, web apps, and desktop software built with cutting-edge technology. Fast delivery, clean code, stunning design.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#services" class="btn-main">Explore Services</a>
+          <a href="#contact" class="btn-outline">Get Free Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-card">
+          <div class="service-item">
+            <div class="svc-icon" style="background:rgba(91,33,182,.15)">🌐</div>
+            <div><div class="svc-title">Web Development</div><div class="svc-sub">React, HTML/CSS/JS, Bootstrap</div></div>
+          </div>
+          <div class="service-item">
+            <div class="svc-icon" style="background:rgba(245,158,11,.1)">🖥️</div>
+            <div><div class="svc-title">Desktop Applications</div><div class="svc-sub">Python, Java + MySQL</div></div>
+          </div>
+          <div class="service-item">
+            <div class="svc-icon" style="background:rgba(16,185,129,.1)">📱</div>
+            <div><div class="svc-title">Responsive Design</div><div class="svc-sub">Mobile-first, all screen sizes</div></div>
+          </div>
+          <div class="client-badge">
+            <div class="avatars">
+              <div class="av" style="background:#5b21b6">A</div>
+              <div class="av" style="background:#d97706">B</div>
+              <div class="av" style="background:#0f766e">C</div>
+            </div>
+            <div class="client-text"><strong>50+ satisfied clients</strong> worldwide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">50<span>+</span></div><div class="stat-label">Projects Completed</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">100<span>%</span></div><div class="stat-label">Client Satisfaction</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">3<span>+</span></div><div class="stat-label">Years Experience</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">24<span>h</span></div><div class="stat-label">Response Time</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">What we offer</span>
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p class="section-sub mx-auto">Everything you need to establish a powerful digital presence and automate your business.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-card-icon" style="background:rgba(91,33,182,.15)">🌐</div>
+          <h5>Website Development</h5>
+          <p>Beautiful, fast, and fully responsive websites that work perfectly on all devices.</p>
+          <ul class="feature-list">
+            <li>HTML, CSS, JavaScript</li>
+            <li>Bootstrap 5 layouts</li>
+            <li>Contact forms & animations</li>
+            <li>SEO optimized</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card" style="border-color:rgba(91,33,182,.25)">
+          <div class="svc-card-icon" style="background:rgba(245,158,11,.1)">⚛️</div>
+          <h5>React Web Apps</h5>
+          <p>Dynamic, interactive web applications built with modern React and component-based architecture.</p>
+          <ul class="feature-list">
+            <li>React.js components</li>
+            <li>State management</li>
+            <li>API integration</li>
+            <li>Deployed on Vercel</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-card-icon" style="background:rgba(16,185,129,.1)">🖥️</div>
+          <h5>Desktop Applications</h5>
+          <p>Powerful desktop software with intuitive GUI for managing your business operations.</p>
+          <ul class="feature-list">
+            <li>Python / Java</li>
+            <li>MySQL database</li>
+            <li>Inventory & POS systems</li>
+            <li>Reports & exports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section" style="background:var(--dark2)">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="section-badge">How it works</span>
+        <h2 class="section-title mb-3">Simple <span>4-Step</span> Process</h2>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">From your first message to a fully delivered project — transparent, fast, and professional every step of the way.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="process-step"><div class="step-num">01</div><div class="step-content"><h5>Share your requirements</h5><p>Tell me what you need — website, app, or system. The more detail, the better the result.</p></div></div>
+        <div class="process-step"><div class="step-num">02</div><div class="step-content"><h5>Get a free quote & timeline</h5><p>I'll send you a detailed proposal with pricing, timeline, and what to expect.</p></div></div>
+        <div class="process-step"><div class="step-num">03</div><div class="step-content"><h5>Development & updates</h5><p>I build your project with regular updates so you always know the progress.</p></div></div>
+        <div class="process-step" style="margin-bottom:0"><div class="step-num">04</div><div class="step-content"><h5>Delivery & support</h5><p>Final delivery with source code, documentation, and 7 days of free support.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="container">
+    <div class="cta-wrap">
+      <h2>Ready to Start Your Project?</h2>
+      <p>Let's build something amazing together. Fast delivery, clean code, and great results guaranteed.</p>
+      <a href="https://fiverr.com/saminexcode" class="btn-cta">Hire Me on Fiverr →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Built by <strong>Sami Ullah Alimi</strong> · @saminexcode · Kabul, Afghanistan</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
